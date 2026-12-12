@@ -17,18 +17,18 @@ export function FeaturedIn() {
         <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-gold-400 sm:text-sm">
           As featured in
         </p>
-        {/* Centred columns on a phone, the odd last name across both, so the
-            names don't string out into a single straggly row. Below 375px a
-            name is wider than half the screen, so they stack. From xl up the
-            names sit on one line, as a band. */}
-        <ul className="mt-6 grid grid-cols-1 items-center justify-items-center gap-x-4 gap-y-2 min-[375px]:grid-cols-2 sm:mt-8 sm:gap-x-8 xl:flex xl:flex-wrap xl:justify-center xl:gap-x-8">
+        {/* Wrapping, centred rows: two names, then the long one across the
+            line, then two. A slightly smaller size on phones keeps every name
+            on one line, so the band stays even. From xl up the names sit on
+            one line, as a band. */}
+        <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:mt-8 sm:gap-x-8">
           {featuredIn.map((item) => (
-            <li key={item.href} className="text-center min-[375px]:last:col-span-2">
+            <li key={item.href} className="text-center">
               <a
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline-grow inline-block py-2 font-display text-base font-semibold uppercase tracking-wide text-cream-100 transition-colors hover:text-gold-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-4 focus-visible:ring-offset-ember-950 sm:text-lg"
+                className="underline-grow inline-block py-2 font-display text-sm font-semibold uppercase tracking-wide text-cream-100 transition-colors hover:text-gold-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-4 focus-visible:ring-offset-ember-950 sm:text-lg"
               >
                 {item.name}
               </a>
