@@ -17,14 +17,18 @@ export function FeaturedIn() {
         <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-gold-400 sm:text-sm">
           As featured in
         </p>
-        <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 sm:mt-8 sm:gap-x-12">
+        {/* Centred columns on a phone, the odd last name across both, so the
+            names don't string out into a single straggly row. Below 375px a
+            name is wider than half the screen, so they stack. From xl up the
+            names sit on one line, as a band. */}
+        <ul className="mt-6 grid grid-cols-1 items-center justify-items-center gap-x-4 gap-y-2 min-[375px]:grid-cols-2 sm:mt-8 sm:gap-x-8 xl:flex xl:flex-wrap xl:justify-center xl:gap-x-8">
           {featuredIn.map((item) => (
-            <li key={item.href}>
+            <li key={item.href} className="text-center min-[375px]:last:col-span-2">
               <a
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline-grow inline-block py-2 font-display text-lg font-semibold uppercase tracking-wide text-cream-100 transition-colors hover:text-gold-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-4 focus-visible:ring-offset-ember-950 sm:text-xl"
+                className="underline-grow inline-block py-2 font-display text-base font-semibold uppercase tracking-wide text-cream-100 transition-colors hover:text-gold-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-4 focus-visible:ring-offset-ember-950 sm:text-lg"
               >
                 {item.name}
               </a>
