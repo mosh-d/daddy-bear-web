@@ -77,13 +77,13 @@ Write the post here in plain paragraphs. A blank line starts a new paragraph.
 
 ## The Film page
 
-Edit `content/film.ts`: `trailerUrl` (a YouTube link), `releaseDate` (`YYYY-MM-DD`, shown under the title; `''` hides it), `synopsis` (one string per paragraph), `cast` (name, role, optional photo under `public/film/`), `credits` (the billing block: a `role` such as "Directed by" and a list of `names`), and `world` (paragraphs and sized images, as for `<Figure>`). The cast list becomes the "Starring" line of the billing block automatically. Empty fields show "coming soon" or are hidden, so fill them in as they arrive.
+Edit `content/film.ts`: `teaserUrl` (a YouTube link; the teaser shows on The Film page and on Home), `synopsis` (one string per paragraph), `cast` (name, role, optional photo under `public/film/`), `credits` (the billing block: a `role` such as "Directed by" and a list of `names`), and `world` (paragraphs and sized images, as for `<Figure>`). The cast list becomes the "Starring" line of the billing block automatically. Empty fields show "coming soon" or are hidden, so fill them in as they arrive.
 
-## The About page
+## The About & Mission section (bottom of the Home page)
 
 Edit `content/about.ts`:
 
-- `mission`: one string per paragraph. The first is the large lead at the top of the page.
+- `mission`: one string per paragraph. The first is the large lead at the top of the section.
 - `galleries`: the three swipeable photo rows (Characters, Behind the scenes, The team). Each photo has `src`, `alt` (a short description for screen readers, required), its real `width`/`height`, and an optional `caption` (e.g. a name and role) shown under it. Reorder a row by reordering its list.
 
 Gallery photos live in `public/about/characters/`, `public/about/behind-the-scenes/` and `public/about/team/`, named after the original photo number (`FXT56813.jpeg` → `fxt56813.webp`). Prepare a new one the same way as Journal images, but **800px wide for a portrait** and **1200px wide for a landscape**, WebP, quality ~70.
@@ -92,7 +92,7 @@ Tapping a photo opens it fullscreen. For a sharper fullscreen view, also save a 
 
 ## Hero photos
 
-Every page's red header has a photo blended into the brand colour, in `public/heroes/` (one per page: `home.webp`, `film.webp`, `about.webp`, `journal.webp`, `screenings.webp`, `host.webp`, `privacy.webp`, `terms.webp`, `not-found.webp`). To change one, replace the file, keeping the name. Prepare it **grayscale** (the site tints it red), cropped to **3:2 at 1400×933px**, WebP quality ~60, and **under ~60KB**. Don't blur it. Photos with lots of fine texture (foliage, patterned rugs, scattered toys) come out much heavier: drop the quality or the width (1200×800) until it fits, or pick a calmer photo. The photo loads at low priority after the rest of the page, so it isn't counted in the page-weight budget, which is why the 60KB limit is yours to keep. To move the subject in frame, change `position` where the page sets `image={{ src: ..., position: 'center 30%' }}`.
+Every page's red header has a photo blended into the brand colour, in `public/heroes/` (one per page: `home.webp`, `film.webp`, `journal.webp`, `screenings.webp`, `host.webp`, `privacy.webp`, `terms.webp`, `not-found.webp`). To change one, replace the file, keeping the name. Prepare it **grayscale** (the site tints it red), cropped to **3:2 at 1400×933px**, WebP quality ~60, and **under ~60KB**. Don't blur it. Photos with lots of fine texture (foliage, patterned rugs, scattered toys) come out much heavier: drop the quality or the width (1200×800) until it fits, or pick a calmer photo. The photo loads at low priority after the rest of the page, so it isn't counted in the page-weight budget, which is why the 60KB limit is yours to keep. To move the subject in frame, change `position` where the page sets `image={{ src: ..., position: 'center 30%' }}`.
 
 ## The Home page call to action
 
@@ -102,7 +102,9 @@ The Home hero has one main button, and it changes with the season. In `content/h
 - `'tickets'`: **Get tickets**, linking to the screenings page (once tickets are on sale)
 - gifts: add a `gifts` entry with the shop link once a shop exists (the commented line shows the shape)
 
-The hero paragraph ("the film in one paragraph") is in the same file.
+The hero paragraph ("the film in one paragraph") is in the same file, along with the coloring books section: both editions' titles, one-line descriptions and shop links (`coloringBooks`).
+
+The "As featured in" band at the foot of the Home page comes from `featuredIn` in the same file: a `name` (the text on the page) and an `href` (the piece) per publication. Add one at the top of the list when a new piece comes out.
 
 ## Brand links, contact and the funder credit
 

@@ -28,10 +28,8 @@ type Credit = { role: string; names: string[] };
 export type Film = {
   logline: string;
   intro: string;
-  /** Release date, YYYY-MM-DD. Leave '' to hide it. */
-  releaseDate: string;
-  /** YouTube link to the trailer. Leave '' until it's released. */
-  trailerUrl: string;
+  /** YouTube link to the teaser. Shown on The Film page and on Home. */
+  teaserUrl: string;
   /** One string per paragraph. */
   synopsis: string[];
   cast: CastMember[];
@@ -47,8 +45,7 @@ export const film: Film = {
   logline: 'A story about fathers who show up.',
   intro:
     'A Nigerian family drama about a widowed father learning to raise his two daughters, rooted in Muslim family life.',
-  releaseDate: '2026-11-21',
-  trailerUrl: '',
+  teaserUrl: 'https://www.youtube.com/watch?v=Iyqa-_j7Aj0',
   synopsis: [
     'After losing his wife during childbirth, Fahd refuses to remarry and has to learn to raise his newborn daughter and his pre-teen daughter while navigating grief, work and the everyday demands of family life.',
   ],

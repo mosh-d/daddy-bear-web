@@ -54,7 +54,7 @@ Every push to `main` deploys. `public/_headers` sets long-lived caching for fing
 ## Project structure
 
 ```
-app/            routes: /, /film, /screenings, /screenings/host, /journal, /journal/[slug], /about, /privacy, /terms, 404, sitemap, robots
+app/            routes: /, /film, /screenings, /screenings/host, /screenings/request, /journal, /journal/[slug], /privacy, /terms, 404, sitemap, robots (/about only redirects to the Home page's About & Mission section)
 components/     shared UI built against design-system/ tokens
 content/        everything editable: screenings.json, journal/*.mdx, film.ts, home.ts, links.ts, legal.ts (see CONTENT.md)
 design-system/  tokens.css (Tailwind theme source), tokens.ts (JS mirror), and category docs

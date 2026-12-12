@@ -126,7 +126,7 @@ export function MobileMenu() {
           </nav>
           <Link
             href="/screenings/host"
-            // Secondary to the four sections above, so it's dimmer rather than
+            // Secondary to the section links above, so it's dimmer rather than
             // a different size — the links themselves now match the top nav.
             className="hit-area underline-grow mt-4 inline-block text-sm font-semibold uppercase tracking-wide text-cream-100/70 hover:text-gold-400"
           >

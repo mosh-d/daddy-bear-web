@@ -3,7 +3,6 @@ export const NAV_LINKS = [
   { href: '/film', label: 'The Film' },
   { href: '/screenings', label: 'Screenings' },
   { href: '/journal', label: 'Journal' },
-  { href: '/about', label: 'About' },
 ];
 
 /**

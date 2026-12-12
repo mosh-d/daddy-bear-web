@@ -1,6 +1,6 @@
 /**
- * Everything on the About & Mission page, from Cardinal's About Page pack
- * (2026-11). The mission is one string per paragraph. The three galleries
+ * The About & Mission section at the bottom of the Home page, from Cardinal's
+ * About Page pack (2026-11). The mission is one string per paragraph. The three galleries
  * are swipeable rows of photos that open fullscreen when tapped; add, remove
  * or reorder a photo by editing its list. See CONTENT.md.
  */

@@ -9,7 +9,7 @@
   "compatibility_date": "2026-11-19",
   "assets": {
     "directory": "./out",
-    // /about serves out/about.html; unknown paths get out/404.html with a 404.
+    // /film serves out/film.html; unknown paths get out/404.html with a 404.
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },

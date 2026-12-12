@@ -14,8 +14,9 @@ const LINKS = [
   { href: '/film', label: 'The Film' },
   { href: '/screenings', label: 'Screenings' },
   { href: '/screenings/host', label: 'Host a screening' },
+  { href: '/screenings/request', label: 'Request a screening' },
   { href: '/journal', label: 'Journal' },
-  { href: '/about', label: 'About' },
+  { href: '/#about', label: 'About' },
   { href: '/privacy', label: 'Privacy' },
   { href: '/terms', label: 'Terms' },
 ];

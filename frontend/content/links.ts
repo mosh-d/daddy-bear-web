@@ -17,8 +17,11 @@ export const SUBSTACK_EMBED_URL = `${SUBSTACK_URL}/embed`;
 /** General, press, partnership and screening enquiries. */
 export const CONTACT_EMAIL = 'cardinalproductionsng@gmail.com';
 
+/** The film's Instagram profile, also used by the widget on Home. */
+export const INSTAGRAM_URL = 'https://www.instagram.com/daddybearfilm';
+
 export const SOCIAL_LINKS = [
-  { label: 'Instagram', href: 'https://www.instagram.com/daddybearfilm' },
+  { label: 'Instagram', href: INSTAGRAM_URL },
   { label: 'TikTok', href: 'https://www.tiktok.com/@daddybearfilm' },
   { label: 'X', href: 'https://x.com/daddybearfilm' },
   { label: 'YouTube', href: 'https://youtube.com/@korayday' },

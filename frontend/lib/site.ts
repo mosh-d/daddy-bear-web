@@ -19,19 +19,39 @@ export const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID || undefined;
 
 export const CF_ANALYTICS_TOKEN = process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN || undefined;
 
-/** Tally form. Accepts the form ID or any tally.so/r/… or tally.so/embed/… link. */
-const TALLY_FORM_ID = (() => {
-  const raw = process.env.NEXT_PUBLIC_TALLY_FORM_ID?.trim();
+/** A Tally form ID from the ID itself or any tally.so/r/… or tally.so/embed/… link. */
+function tallyId(rawValue: string | undefined) {
+  const raw = rawValue?.trim();
   if (!raw) return undefined;
   return raw.match(/tally\.so\/(?:r|embed)\/([\w-]+)/)?.[1] ?? raw;
-})();
+}
 
-export const TALLY_EMBED_URL = TALLY_FORM_ID
-  ? `https://tally.so/embed/${TALLY_FORM_ID}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1`
-  : undefined;
+/**
+ * Host-a-screening form. Falls back to the live form Cardinal published on
+ * 2026-11-23 (a public link, like the brand links in content/links.ts), so the
+ * page works even before the variable is set in Cloudflare.
+ */
+const TALLY_FORM_ID = tallyId(process.env.NEXT_PUBLIC_TALLY_FORM_ID) ?? 'DqBL7E';
+
+/**
+ * Request-a-screening form. Falls back to the live form Cardinal published on
+ * 2026-12-12 (a public link, like the brand links in content/links.ts), so the
+ * page works even before the variable is set in Cloudflare.
+ */
+const TALLY_REQUEST_FORM_ID = tallyId(process.env.NEXT_PUBLIC_TALLY_REQUEST_FORM_ID) ?? 'GerJ0k';
+
+function embedUrl(id: string) {
+  return `https://tally.so/embed/${id}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1`;
+}
+
+export const TALLY_EMBED_URL = embedUrl(TALLY_FORM_ID);
 
 /** The same form as a standalone page, for when the embed can't load. */
-export const TALLY_FORM_URL = TALLY_FORM_ID ? `https://tally.so/r/${TALLY_FORM_ID}` : undefined;
+export const TALLY_FORM_URL = `https://tally.so/r/${TALLY_FORM_ID}`;
+
+export const TALLY_REQUEST_EMBED_URL = `https://tally.so/embed/${TALLY_REQUEST_FORM_ID}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1`;
+
+export const TALLY_REQUEST_FORM_URL = `https://tally.so/r/${TALLY_REQUEST_FORM_ID}`;
 
 /**
  * Click-to-chat number in the international format wa.me needs (digits

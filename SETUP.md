@@ -117,13 +117,23 @@ The site doesn't collect email addresses itself — Substack doesn't accept sign
 
    (The full `https://tally.so/r/XXXXXX` link works here too.) Redeploy.
 
-   **Daddy Bear's live form** (published 2026-11-23): [`https://tally.so/r/DqBL7E`](https://tally.so/r/DqBL7E), so the value is:
+   **Daddy Bear's live form** (published 2026-11-23): [`https://tally.so/r/DqBL7E`](https://tally.so/r/DqBL7E).
+   The site uses `DqBL7E` already, so setting this is optional; set it only
+   to change the form:
 
    ```
    NEXT_PUBLIC_TALLY_FORM_ID = DqBL7E
    ```
 
-**How to check:** open `/screenings/host`. The form appears in the page. Submit a test entry and confirm the email notification arrives. Until this is set, the page shows "Applications open soon" with a WhatsApp link instead.
+   **Request a screening** has its own form (published 2026-12-12):
+   [`https://tally.so/r/GerJ0k`](https://tally.so/r/GerJ0k). The site uses
+   `GerJ0k` already, so this is optional; set it only to change the form:
+
+   ```
+   NEXT_PUBLIC_TALLY_REQUEST_FORM_ID = GerJ0k
+   ```
+
+**How to check:** open `/screenings/host`. The form appears in the page. Submit a test entry and confirm the email notification arrives.
 
 ---
 

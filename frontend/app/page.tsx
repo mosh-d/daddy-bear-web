@@ -4,7 +4,13 @@ import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { NextScreening } from '@/components/NextScreening';
 import { JournalCard } from '@/components/JournalCard';
-import { homeCta, homeHero } from '@/content/home';
+import { FilmFrame } from '@/components/FilmStrip';
+import { VideoEmbed } from '@/components/VideoEmbed';
+import { InstagramWidget } from '@/components/InstagramWidget';
+import { AboutMission } from '@/components/AboutMission';
+import { FeaturedIn } from '@/components/FeaturedIn';
+import { coloringBooks, homeCta, homeHero } from '@/content/home';
+import { film } from '@/content/film';
 import { todayInLagos } from '@/lib/dates';
 import { getJournalPosts } from '@/lib/journal';
 import { screenings } from '@/lib/screenings';
@@ -16,7 +22,7 @@ const PILLARS = [
   },
   {
     title: 'The mission',
-    body: 'Love is shown not only through provision, but through presence, care and asking for help. Read the full story on About & Mission.',
+    body: 'Love is shown not only through provision, but through presence, care and asking for help. The full story is in the About & Mission section below.'
   },
   {
     title: 'The community',
@@ -48,6 +54,19 @@ export default function HomePage() {
           <Button href={homeCta.href} external={homeCta.external} tone="onDark" showArrow>
             {homeCta.label}
           </Button>
+        </div>
+      </Section>
+
+      <Section tone="cream-alt" eyebrow="Watch the teaser" eyebrowIcon="reel">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-stretch">
+          <div className="self-center">
+            {film.teaserUrl ? (
+              <FilmFrame>
+                <VideoEmbed url={film.teaserUrl} title="Daddy Bear: official teaser" />
+              </FilmFrame>
+            ) : null}
+          </div>
+          <InstagramWidget />
         </div>
       </Section>
 
@@ -91,6 +110,29 @@ export default function HomePage() {
         </Section>
       ) : null}
 
+      <Section tone="cream-alt" eyebrow={coloringBooks.eyebrow} eyebrowIcon="clapper">
+        <h2 className="max-w-2xl font-display text-2xl font-semibold text-ink sm:text-3xl">
+          {coloringBooks.title}
+        </h2>
+        <p className="mt-3 max-w-xl text-base leading-relaxed text-ink/80">{coloringBooks.paragraph}</p>
+        <div className="mt-8 grid gap-6 sm:grid-cols-2">
+          {coloringBooks.books.map((book) => (
+            <Card key={book.title}>
+              <h3 className="font-display text-lg font-semibold text-ink">{book.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink/80">{book.description}</p>
+              <div className="mt-5">
+                <Button href={book.href} external showArrow>
+                  Buy the book
+                  <span className="sr-only">: {book.title}</span>
+                </Button>
+              </div>
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      <AboutMission />
+      <FeaturedIn />
     </>
   );
 }

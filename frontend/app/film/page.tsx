@@ -8,7 +8,6 @@ import { VideoEmbed } from '@/components/VideoEmbed';
 import { FilmFrame } from '@/components/FilmStrip';
 import { ClapperboardIcon } from '@/components/Icons';
 import { film } from '@/content/film';
-import { formatDate } from '@/lib/dates';
 
 export const metadata: Metadata = {
   title: 'The Film',
@@ -39,12 +38,7 @@ export default function FilmPage() {
     <>
       <Section tone="ember" eyebrow="The Film" eyebrowIcon="reel" image={{ src: '/heroes/film.webp', position: 'center 30%' }}>
         <h1 className="max-w-2xl font-display text-4xl font-semibold sm:text-5xl">{film.logline}</h1>
-        {film.releaseDate ? (
-          <p className="mt-6 text-sm font-semibold uppercase tracking-[0.2em] text-gold-400">
-            <time dateTime={film.releaseDate}>{formatDate(film.releaseDate)}</time>
-          </p>
-        ) : null}
-        <p className="mt-4 max-w-xl text-base leading-relaxed text-cream-100/90">{film.intro}</p>
+        <p className="mt-6 max-w-xl text-base leading-relaxed text-cream-100/90">{film.intro}</p>
         <div className="mt-8">
           <Button href="/screenings" tone="onDark" showArrow>
             Find a screening
@@ -52,17 +46,17 @@ export default function FilmPage() {
         </div>
       </Section>
 
-      <Section tone="cream" eyebrow="Trailer" eyebrowIcon="reel">
-        {/* The trailer sits in a strip of film, sprocket holes down both sides. */}
+      <Section tone="cream" eyebrow="Teaser" eyebrowIcon="reel">
+        {/* The teaser sits in a strip of film, sprocket holes down both sides. */}
         <div className="max-w-3xl">
           <FilmFrame>
-            {film.trailerUrl ? (
-              <VideoEmbed url={film.trailerUrl} title="Daddy Bear: official trailer" />
+            {film.teaserUrl ? (
+              <VideoEmbed url={film.teaserUrl} title="Daddy Bear: official teaser" />
             ) : (
               <div className="flex aspect-video flex-col items-center justify-center gap-3 rounded-sm bg-ink-800 px-6 text-center">
                 <ClapperboardIcon className="h-10 w-10 text-gold-400" />
                 <p className="max-w-xs text-sm text-cream-100/80">
-                  The trailer lands here first. Join the list to be told the moment it&apos;s out.
+                  The teaser lands here first. Join the list to be told the moment it&apos;s out.
                 </p>
               </div>
             )}
