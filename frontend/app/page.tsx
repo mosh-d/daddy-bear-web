@@ -50,9 +50,15 @@ export default function HomePage() {
         </h1>
         <p className="mt-4 max-w-2xl font-display-italic text-xl italic text-cream-100 sm:text-2xl">{homeHero.tagline}</p>
         <p className="mt-6 max-w-xl text-base leading-relaxed text-cream-100/90">{homeHero.paragraph}</p>
-        <div className="mt-8">
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
           <Button href={homeCta.href} external={homeCta.external} tone="onDark" showArrow>
             {homeCta.label}
+          </Button>
+          <Button href="/screenings/host" variant="secondary" tone="onDark">
+            Host a screening
+          </Button>
+          <Button href="/screenings/request" variant="secondary" tone="onDark">
+            Request a screening
           </Button>
         </div>
       </Section>
