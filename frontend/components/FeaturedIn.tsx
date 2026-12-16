@@ -17,18 +17,16 @@ export function FeaturedIn() {
         <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-gold-400 sm:text-sm">
           As featured in
         </p>
-        {/* Wrapping, centred rows: two names, then the long one across the
-            line, then two. A slightly smaller size on phones keeps every name
-            on one line, so the band stays even. From xl up the names sit on
-            one line, as a band. */}
-        <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:mt-8 sm:gap-x-8">
+        {/* One centred name per line on phones, two columns from sm up, and
+            one line from xl, as a band. */}
+        <ul className="mt-6 flex flex-col items-center gap-y-2 sm:mt-8 sm:grid sm:grid-cols-2 sm:gap-x-8 sm:justify-items-center xl:flex xl:flex-row xl:flex-wrap xl:justify-center xl:gap-x-8">
           {featuredIn.map((item) => (
             <li key={item.href} className="text-center">
               <a
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline-grow inline-block py-2 font-display text-sm font-semibold uppercase tracking-wide text-cream-100 transition-colors hover:text-gold-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-4 focus-visible:ring-offset-ember-950 sm:text-lg"
+                className="underline-grow inline-block py-2 font-display text-base font-semibold uppercase tracking-wide text-cream-100 transition-colors hover:text-gold-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-4 focus-visible:ring-offset-ember-950 sm:text-lg"
               >
                 {item.name}
               </a>

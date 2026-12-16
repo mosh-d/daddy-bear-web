@@ -50,10 +50,6 @@ export const coloringBooks = {
 export const featuredIn = [
   { name: 'Nollywood.com', href: 'https://nollywood.com/movies/daddy-bear' },
   {
-    name: 'Instagram',
-    href: 'https://www.instagram.com/reel/DgkN4wyud_o/?avpt=MWQ5azY2ZmhiZWUwYQ==',
-  },
-  {
     name: 'Broadcast Media Africa',
     href: 'https://news.broadcastmediaafrica.com/2026/09/21/nigeria-daddy-bear-explores-community-cinema-as-alternative-distribution-model/',
   },
